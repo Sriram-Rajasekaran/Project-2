@@ -9,7 +9,6 @@ from __future__ import annotations
 from pathlib import Path
 import time
 import pandas as pd
-import torch
 
 from src.utils.logging_utils import get_logger
 
@@ -20,6 +19,7 @@ _PIPELINE_CACHE: dict[tuple[str, str], object] = {}
 
 def resolve_device(device_pref: str = "auto") -> str:
     if device_pref == "auto":
+        import torch
         return "cuda" if torch.cuda.is_available() else "cpu"
     return device_pref
 
