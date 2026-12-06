@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "event-aware-chronos2-mvp"
+version = "0.1.0"
+description = "Event-Aware Demand Forecasting with Chronos-2 (Industrial Demand Intelligence MVP)"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
