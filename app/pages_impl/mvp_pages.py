@@ -68,10 +68,10 @@ def render_mvp_executive_overview() -> None:
                 fill="toself", fillcolor="rgba(245, 158, 11, 0.16)", line=dict(color="rgba(0,0,0,0)"), name="Scenario P10-P90",
             )
         )
-        st.plotly_chart(style_plotly(fig), use_container_width=True, alt="Baseline vs active scenario P10/P50/P90")
+        st.plotly_chart(style_plotly(fig), use_container_width=True)
     elif not lb.empty:
         st.subheader("Chronos-2 Rolling-Origin Benchmark Summary")
-        st.dataframe(lb[["horizon", "model_name", "wql", "mase", "mae", "coverage_80", "pct_bias"]], use_container_width=True, hide_index=True, alt="Chronos-2 benchmark leaderboard")
+        st.dataframe(lb[["horizon", "model_name", "wql", "mase", "mae", "coverage_80", "pct_bias"]], use_container_width=True, hide_index=True)
 
 
 def render_mvp_event_timeline() -> None:
@@ -81,7 +81,7 @@ def render_mvp_event_timeline() -> None:
     )
     _, reg, _, _, _ = _load_mvp_data()
     st.subheader("Verified & Audited Historical Events (`events/event_registry.csv`)")
-    st.dataframe(reg, use_container_width=True, hide_index=True, alt="Historical event registry with verification status")
+    st.dataframe(reg, use_container_width=True, hide_index=True)
 
     scn_state = st.session_state.get("mvp_latest_scenario")
     if scn_state is not None:
@@ -127,12 +127,12 @@ def render_mvp_scenario_lab() -> None:
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=comp["date"], y=comp["baseline_p50"], name="Baseline P50", line=dict(color=ACCENT_BLUE, width=2.5)))
         fig.add_trace(go.Scatter(x=comp["date"], y=comp["scenario_p50"], name="Scenario P50", line=dict(color=ACCENT_ORANGE, width=2.5, dash="dash")))
-        st.plotly_chart(style_plotly(fig), use_container_width=True, alt="Scenario Lab P50 comparison")
-        st.dataframe(comp, use_container_width=True, hide_index=True, alt="Scenario P10/P50/P90 comparison table")
+        st.plotly_chart(style_plotly(fig), use_container_width=True)
+        st.dataframe(comp, use_container_width=True, hide_index=True)
         st.subheader("Historical Analogues")
-        st.dataframe(pd.DataFrame(res["historical_analogues"]), use_container_width=True, hide_index=True, alt="Historical event analogues")
+        st.dataframe(pd.DataFrame(res["historical_analogues"]), use_container_width=True, hide_index=True)
         st.subheader("Monitoring Recommendations")
-        st.dataframe(pd.DataFrame(res["monitoring_recommendations"]), use_container_width=True, hide_index=True, alt="Monitoring indicators")
+        st.dataframe(pd.DataFrame(res["monitoring_recommendations"]), use_container_width=True, hide_index=True)
         st.caption(res["assumptions"]["caveat"])
 
 
@@ -147,10 +147,10 @@ def render_mvp_forecast_explainability() -> None:
     fig = px.line(merged, x="date", y=["A32SVS", col_sel], title=f"Historical Trajectory: A32SVS vs {col_sel}")
     for _, ev in reg[reg["verification_status"] == "VERIFIED"].iterrows():
         fig.add_vline(x=pd.to_datetime(ev["effective_start_date"]), line_dash="dot", line_color="#EF4444")
-    st.plotly_chart(style_plotly(fig), use_container_width=True, alt=f"A32SVS vs {col_sel} historical trajectory")
+    st.plotly_chart(style_plotly(fig), use_container_width=True)
 
     st.subheader("Gate 3 Lead/Lag Log-Change Evidence (`driver_leads_target_months`)")
-    st.dataframe(lag_df[lag_df["driver"] == col_sel], use_container_width=True, hide_index=True, alt="Covariate lag evidence")
+    st.dataframe(lag_df[lag_df["driver"] == col_sel], use_container_width=True, hide_index=True)
     if not lb.empty:
         st.subheader("Chronos-2 Ablation Leaderboard (Models A, B, C vs Baselines)")
-        st.dataframe(lb, use_container_width=True, hide_index=True, alt="Chronos-2 ablation leaderboard")
+        st.dataframe(lb, use_container_width=True, hide_index=True)
