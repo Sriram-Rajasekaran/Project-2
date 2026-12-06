@@ -13,7 +13,7 @@ import streamlit as st
 from app.styles.theme import ACCENT_BLUE, ACCENT_ORANGE, ACCENT_TEAL, SLATE_MUTED, render_page_banner, style_plotly
 from src.scenario_engine.event_scenario import SCENARIO_EVENT_TYPES, run_planner_event_scenario
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 @st.cache_data(ttl=300)
